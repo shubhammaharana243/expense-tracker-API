@@ -39,3 +39,25 @@ def login_view(request):
             request, 
             "expenses/login.html"
         )
+
+def register_view(request):
+    if request.method == "POST":
+        name = request.POST["name"]
+        username = request.POST["username"]
+        email= request.POST["email"]
+        password = request.POST["password"]
+
+        User.objects.create_user(
+            first_name = name,
+            last_name = "",
+            username=username,
+            email= email,
+            password=password,
+        )
+
+        return redirect("login")
+
+    return render(request, "expenses/register.html")
+
+
+        
