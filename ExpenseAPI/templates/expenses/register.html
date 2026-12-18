@@ -1,0 +1,43 @@
+{% extends "expenses/layout.html" %}
+
+{% block body %}
+
+<form method="post", action="{% url "register" %}" onsubmit="return validatePassword()">
+    {% csrf_token %}
+
+    <label for="name">Name</label>
+    <input type="text" name="name" id="name" placeholder="Name" required>
+    <br>
+    <label for="username">Username</label>
+    <input type="text" name="username" id="username" placeholder="Username" required>
+    <br>
+    <label for="email">Email</label>
+    <input type="text" name="email" id="email" placeholder="Email" required>
+    <br>
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" placeholder="password" required>
+    <br>
+    <label for="co_password">Confirm Password</label>
+    <input type="password" name="co_password" id="co_password" placeholder="Confirm Password" required>
+    <br>
+    <input type="submit" value="Register">
+</form>
+
+<script>
+    function validatePassword(){
+        let password = document.getElementById("password").value;
+        let co_password = document.getElementById("co_password").value;
+
+        console.log(password);
+
+        if (password!== co_password){
+            alert("Passwords do not match!");
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
+</script>
+
+{% endblock body %}
