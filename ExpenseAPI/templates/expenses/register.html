@@ -15,10 +15,10 @@
     <input type="text" name="email" id="email" placeholder="Email" required>
     <br>
     <label for="password">Password</label>
-    <input type="password" name="password" id="password" placeholder="password" required>
+    <input type="password" name="password" id="password" placeholder="password" required><button type="button" onclick="togglePassword()">hide/show</button>
     <br>
     <label for="co_password">Confirm Password</label>
-    <input type="password" name="co_password" id="co_password" placeholder="Confirm Password" required>
+    <input type="password" name="co_password" id="co_password" placeholder="Confirm Password" required><button type="button" onclick="toggleCoPassword()">hide/show</button>
     <br>
     <input type="submit" value="Register">
 </form>
@@ -38,6 +38,29 @@
             return true;
         }
     }
+
+    
+    function togglePassword(){
+        let password = document.getElementById('password');
+
+        if (password.type == "password"){
+            password.type = "text"
+        }
+        else{
+            password.type = "password"
+        }
+    }
+    function toggleCoPassword(){
+        let co_password = document.getElementById('co_password');
+
+        if (co_password.type == "password"){
+            co_password.type = "text"
+        }
+        else{
+            co_password.type = "password"
+        }
+    }
+
 </script>
 
 {% endblock body %}

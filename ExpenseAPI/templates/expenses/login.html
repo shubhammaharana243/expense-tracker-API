@@ -8,9 +8,21 @@
     <input type="text" name="username" id="username" placeholder="Username" required>
     <br>
     <label for="password">Password</label>
-    <input type="password" name="password" id="password" placeholder="password" required>
+    <input type="password" name="password" id="password" placeholder="password" required><button type="button" onclick="togglePassword()">hide/show</button>
     <br>
     <input type="submit" value="login">
 </form>
+<script>
+    function togglePassword(){
+        let password = document.getElementById('password');
+
+        if (password.type == "password"){
+            password.type = "text"
+        }
+        else{
+            password.type = "password"
+        }
+    }
+</script>
 
 {% endblock body %}
