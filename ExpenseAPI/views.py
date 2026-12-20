@@ -4,9 +4,11 @@ from django.contrib.auth import login, logout,authenticate
 from django.contrib.auth.decorators import login_required
 
 from rest_framework.response import Response
-from rest_framework.authtoken.models import Token
 from rest_framework import viewsets
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.authentication import TokenAuthentication, SessionAuthentication
+from rest_framework.authtoken.models import Token
 
 
 from .models import Expense
@@ -17,6 +19,10 @@ from .serializers import ExpensesSerializer
 # API
 
 class ExpenseAPIView(viewsets.ModelViewSet):
+
+    permission_classes = [IsAuthenticated]
+    authentication_classes= [TokenAuthentication, SessionAuthentication]
+
     queryset = Expense.objects.all()
     serializer_class = ExpensesSerializer
 
