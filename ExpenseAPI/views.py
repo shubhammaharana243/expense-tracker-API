@@ -2,7 +2,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth import login, logout,authenticate
 from django.contrib.auth.decorators import login_required
+
+from rest_framework.response import Response
+from rest_framework.authtoken.models import Token
 from rest_framework import viewsets
+from rest_framework.views import APIView
 
 
 from .models import Expense
@@ -22,6 +26,26 @@ class ExpenseAPIView(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         return serializer.save(owner=self.request.user)
 
+# Authenticate using the API
+
+class LoginAPIView(APIView):
+    def post(self, request):
+        username = request.data.get("username")
+        password = request.data.get("password")
+
+        user = authenticate(username=username, password=password)
+
+        if user:
+            token, created = Token.objects.get_or_create(user=user)
+
+            return Response({
+                "message":"Login succesfull",
+                "token":token.key
+            })
+
+        return Response({
+            'error': 'Invalid credentials'
+        }, status=400)
 
 # View
 
@@ -35,6 +59,13 @@ def login_view(request):
         if user is not None:
             login(request, user)
 
+            token, created = Token.objects.get_or_create(user=user)
+
+            return render(request, "expenses/token.html", {
+                "name":user.first_name,
+                "token":token
+            })
+        
     return render(
             request, 
             "expenses/login.html"
