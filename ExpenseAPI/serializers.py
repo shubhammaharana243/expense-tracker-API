@@ -5,5 +5,11 @@ class ExpensesSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Expense
-        fields = ['id', 'amount', 'category', 'description', 'date']
-        read_only_fields = ['id']
+        fields = [
+            'exp_id',
+            'amount',
+            'category',
+            'description',
+            'date'
+        ]
+        read_only_fields = ['exp_id', 'date']
