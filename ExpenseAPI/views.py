@@ -17,7 +17,6 @@ from .serializers import ExpensesSerializer
 # Create your views here.
 
 # API
-
 class ExpenseAPIView(viewsets.ModelViewSet):
 
     permission_classes = [IsAuthenticated]
@@ -31,8 +30,15 @@ class ExpenseAPIView(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         return serializer.save(owner=self.request.user)
+    
+    def get_object(self):
+        return get_object_or_404(
+            Expense,
+            owner=self.request.user,
+            exp_id=self.kwargs['pk']
+        )
 
-# Authenticate using the API
+# User Login & Token Generation API
 
 class LoginAPIView(APIView):
     def post(self, request):
@@ -65,12 +71,7 @@ def login_view(request):
         if user is not None:
             login(request, user)
 
-            token, created = Token.objects.get_or_create(user=user)
-
-            return render(request, "expenses/token.html", {
-                "name":user.first_name,
-                "token":token
-            })
+            return redirect("token")
         
     return render(
             request, 
@@ -96,5 +97,14 @@ def register_view(request):
 
     return render(request, "expenses/register.html")
 
+@login_required()
+def token_view(request):
+    token, created = Token.objects.get_or_create(user=request.user)
+    
+    return render(request, "expenses/token.html", {
+        "name":request.user.first_name,
+        "token":token
+    })
 
-        
+
+# DO Exception handling
