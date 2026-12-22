@@ -1,0 +1,30 @@
+{% extends "expenses/layout.html" %}
+
+{% block body %}
+
+<h1>Hello, {{name}}</h1>
+
+<h2>Your API Token</h2>
+
+<div class="token">
+    <button id="copy">copy</button>
+    <code id="code">{{token}}</code>
+</div>
+<script>
+    let btn=document.getElementById("copy");
+    let code = document.getElementById("code");
+
+    btn.addEventListener("click", function(){
+        btn.innerHTML="copied";
+
+        text= code.textContent;
+
+        navigator.clipboard.writeText(text);
+
+        setTimeout(()=>{
+            btn.innerHTML="copy";
+        }, 3000)
+    })
+</script>
+
+{% endblock body %}
